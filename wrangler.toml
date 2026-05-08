@@ -1,0 +1,25 @@
+name = "eurobank-pub-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[[kv_namespaces]]
+binding = "CONSENTS_KV"
+id = "placeholder-kv-id"
+preview_id = "placeholder-preview-kv-id"
+
+# Uncomment and set certificate_id after uploading QWAC cert via:
+#   wrangler mtls-certificate upload --cert cert.pem --key key.pem
+# [[mtls_certificates]]
+# binding = "EUROBANK_MTLS"
+# certificate_id = "<uploaded-cert-id>"
+
+[vars]
+EUROBANK_BASE_URL = "https://sandbox-apis.eurobank.gr"
+EUROBANK_AIS_PATH_PREFIX = "/psd2/v1"
+TPP_REDIRECT_URI = "https://eurobank-pub-api.your-subdomain.workers.dev/consents/callback"
+
+# Secrets (set via `wrangler secret put <NAME>`):
+# QSEAL_PRIVATE_KEY_PEM  — base64-encoded PKCS8 PEM for HTTP Signature
+# QSEAL_CERT_PEM         — base64-encoded public cert for TPP-Signature-Certificate header
+# QSEAL_KEY_ID           — keyId value embedded in the Signature header
